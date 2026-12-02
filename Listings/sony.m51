@@ -1,0 +1,314 @@
+BL51 BANKED LINKER/LOCATER V6.22.4.0                                                    12/02/2026  20:47:57  PAGE 1
+
+
+BL51 BANKED LINKER/LOCATER V6.22.4.0, INVOKED BY:
+C:\KEIL_V5\C51\BIN\BL51.EXE .\Objects\STARTUP.obj, .\Objects\main.obj TO .\Objects\sony PRINT (.\Listings\sony.m51) RAMS
+>> IZE (256)
+
+
+MEMORY MODEL: SMALL
+
+
+INPUT MODULES INCLUDED:
+  .\Objects\STARTUP.obj (?C_STARTUP)
+  .\Objects\main.obj (MAIN)
+
+
+LINK MAP OF MODULE:  .\Objects\sony (?C_STARTUP)
+
+
+            TYPE    BASE      LENGTH    RELOCATION   SEGMENT NAME
+            -----------------------------------------------------
+
+            * * * * * * *   D A T A   M E M O R Y   * * * * * * *
+            REG     0000H     0008H     ABSOLUTE     "REG BANK 0"
+            DATA    0008H     0004H     UNIT         _DATA_GROUP_
+            IDATA   000CH     0001H     UNIT         ?STACK
+
+            * * * * * * *   C O D E   M E M O R Y   * * * * * * *
+            CODE    0000H     0003H     ABSOLUTE     
+            CODE    0003H     00BCH     UNIT         ?PR?MAIN?MAIN
+            CODE    00BFH     0024H     UNIT         ?PR?WAIT_OR_STANDBY?MAIN
+            CODE    00E3H     0020H     UNIT         ?PR?MEASURE_LOW_PULSE?MAIN
+            CODE    0103H     001EH     UNIT         ?PR?_DELAY_MS?MAIN
+            CODE    0121H     0017H     UNIT         ?PR?MOTOR_INIT?MAIN
+            CODE    0138H     000CH     UNIT         ?C_C51STARTUP
+            CODE    0144H     000CH     UNIT         ?PR?MOTOR_VOL_UP?MAIN
+            CODE    0150H     000CH     UNIT         ?PR?MOTOR_VOL_DOWN?MAIN
+            CODE    015CH     0009H     UNIT         ?PR?LED_RED?MAIN
+            CODE    0165H     0009H     UNIT         ?PR?LED_BLUE?MAIN
+            CODE    016EH     0009H     UNIT         ?PR?MOTOR_STOP?MAIN
+            CODE    0177H     0007H     UNIT         ?PR?LED_STANDBY?MAIN
+            CODE    017EH     0005H     UNIT         ?PR?DELAY10US?MAIN
+
+
+
+OVERLAY MAP OF MODULE:   .\Objects\sony (?C_STARTUP)
+
+
+SEGMENT                              DATA_GROUP 
+  +--> CALLED SEGMENT              START    LENGTH
+--------------------------------------------------
+?C_C51STARTUP                      -----    -----
+  +--> ?PR?MAIN?MAIN
+
+?PR?MAIN?MAIN                      0008H    0004H
+  +--> ?PR?MOTOR_INIT?MAIN
+  +--> ?PR?MEASURE_LOW_PULSE?MAIN
+  +--> ?PR?DELAY10US?MAIN
+  +--> ?PR?MOTOR_VOL_UP?MAIN
+  +--> ?PR?WAIT_OR_STANDBY?MAIN
+  +--> ?PR?MOTOR_VOL_DOWN?MAIN
+BL51 BANKED LINKER/LOCATER V6.22.4.0                                                  12/02/2026  20:47:57  PAGE 2
+
+
+
+?PR?MOTOR_INIT?MAIN                -----    -----
+  +--> ?PR?LED_STANDBY?MAIN
+
+?PR?MEASURE_LOW_PULSE?MAIN         -----    -----
+  +--> ?PR?DELAY10US?MAIN
+
+?PR?MOTOR_VOL_UP?MAIN              -----    -----
+  +--> ?PR?LED_RED?MAIN
+
+?PR?WAIT_OR_STANDBY?MAIN           -----    -----
+  +--> ?PR?_DELAY_MS?MAIN
+  +--> ?PR?MOTOR_STOP?MAIN
+  +--> ?PR?DELAY10US?MAIN
+  +--> ?PR?LED_STANDBY?MAIN
+
+?PR?MOTOR_VOL_DOWN?MAIN            -----    -----
+  +--> ?PR?LED_BLUE?MAIN
+
+
+
+SYMBOL TABLE OF MODULE:  .\Objects\sony (?C_STARTUP)
+
+  VALUE           TYPE          NAME
+  ----------------------------------
+
+  -------         MODULE        ?C_STARTUP
+  C:0138H         SEGMENT       ?C_C51STARTUP
+  I:000CH         SEGMENT       ?STACK
+  C:0000H         PUBLIC        ?C_STARTUP
+  D:00E0H         SYMBOL        ACC
+  D:00F0H         SYMBOL        B
+  D:0083H         SYMBOL        DPH
+  D:0082H         SYMBOL        DPL
+  N:0000H         SYMBOL        IBPSTACK
+  N:0100H         SYMBOL        IBPSTACKTOP
+  N:0080H         SYMBOL        IDATALEN
+  C:013BH         SYMBOL        IDATALOOP
+  N:0000H         SYMBOL        PBPSTACK
+  N:0100H         SYMBOL        PBPSTACKTOP
+  N:0000H         SYMBOL        PDATALEN
+  N:0000H         SYMBOL        PDATASTART
+  N:0000H         SYMBOL        PPAGE
+  N:0000H         SYMBOL        PPAGEENABLE
+  D:00A0H         SYMBOL        PPAGE_SFR
+  D:0081H         SYMBOL        SP
+  C:0138H         SYMBOL        STARTUP1
+  N:0000H         SYMBOL        XBPSTACK
+  N:0000H         SYMBOL        XBPSTACKTOP
+  N:0000H         SYMBOL        XDATALEN
+  N:0000H         SYMBOL        XDATASTART
+  C:0000H         LINE#         126
+  C:0138H         LINE#         133
+  C:013AH         LINE#         134
+  C:013BH         LINE#         135
+  C:013CH         LINE#         136
+  C:013EH         LINE#         185
+BL51 BANKED LINKER/LOCATER V6.22.4.0                                                  12/02/2026  20:47:57  PAGE 3
+
+
+  C:0141H         LINE#         196
+  -------         ENDMOD        ?C_STARTUP
+
+  -------         MODULE        MAIN
+  C:0000H         SYMBOL        _ICE_DUMMY_
+  D:0080H         PUBLIC        P0
+  D:00B2H         PUBLIC        P3M0
+  D:0090H         PUBLIC        P1
+  D:00B1H         PUBLIC        P3M1
+  D:00A0H         PUBLIC        P2
+  D:00CAH         PUBLIC        P5M0
+  D:00B0H         PUBLIC        P3
+  D:00C9H         PUBLIC        P5M1
+  D:00C0H         PUBLIC        P4
+  D:00C8H         PUBLIC        P5
+  C:0121H         PUBLIC        Motor_Init
+  B:00C8H.4       PUBLIC        MOTOR_PIN1
+  B:00C8H.5       PUBLIC        MOTOR_PIN2
+  D:00A8H         PUBLIC        IE
+  B:00B0H.3       PUBLIC        MOTOR_PIN3
+  C:0177H         PUBLIC        LED_Standby
+  B:00B0H.1       PUBLIC        MOTOR_PIN4
+  D:00B8H         PUBLIC        IP
+  C:016EH         PUBLIC        Motor_Stop
+  B:00B0H.0       PUBLIC        LED_PIN
+  C:0150H         PUBLIC        Motor_Vol_Down
+  D:00D8H         PUBLIC        CCON
+  C:0003H         PUBLIC        main
+  C:0103H         PUBLIC        _Delay_ms
+  D:0098H         PUBLIC        SCON
+  D:0088H         PUBLIC        TCON
+  C:017EH         PUBLIC        Delay10us
+  C:0165H         PUBLIC        LED_Blue
+  C:0144H         PUBLIC        Motor_Vol_Up
+  C:015CH         PUBLIC        LED_Red
+  C:00E3H         PUBLIC        Measure_Low_Pulse
+  B:00B0H.2       PUBLIC        IR_PIN
+  C:00C8H         PUBLIC        Wait_Or_Standby
+  D:00D0H         PUBLIC        PSW
+  -------         PROC          DELAY10US
+  -------         DO            
+  D:0007H         SYMBOL        i
+  -------         ENDDO         
+  C:017EH         LINE#         12
+  C:017EH         LINE#         13
+  C:0182H         LINE#         14
+  -------         ENDPROC       DELAY10US
+  -------         PROC          _DELAY_MS
+  D:0006H         SYMBOL        ms
+  -------         DO            
+  D:0004H         SYMBOL        i
+  -------         ENDDO         
+  C:0103H         LINE#         17
+  C:0103H         LINE#         19
+  C:010DH         LINE#         20
+  C:0120H         LINE#         21
+  C:0120H         LINE#         22
+BL51 BANKED LINKER/LOCATER V6.22.4.0                                                  12/02/2026  20:47:57  PAGE 4
+
+
+  -------         ENDPROC       _DELAY_MS
+  -------         PROC          MEASURE_LOW_PULSE
+  -------         DO            
+  D:0004H         SYMBOL        count
+  -------         ENDDO         
+  C:00E3H         LINE#         24
+  C:00E3H         LINE#         25
+  C:00E6H         LINE#         26
+  C:00E9H         LINE#         27
+  C:00ECH         LINE#         28
+  C:00F1H         LINE#         29
+  C:00FEH         LINE#         30
+  C:00FEH         LINE#         31
+  C:0102H         LINE#         32
+  -------         ENDPROC       MEASURE_LOW_PULSE
+  -------         PROC          LED_STANDBY
+  C:0177H         LINE#         38
+  C:0177H         LINE#         40
+  C:017AH         LINE#         41
+  C:017DH         LINE#         42
+  -------         ENDPROC       LED_STANDBY
+  -------         PROC          LED_RED
+  C:015CH         LINE#         44
+  C:015CH         LINE#         46
+  C:015FH         LINE#         47
+  C:0162H         LINE#         48
+  C:0164H         LINE#         49
+  -------         ENDPROC       LED_RED
+  -------         PROC          LED_BLUE
+  C:0165H         LINE#         51
+  C:0165H         LINE#         53
+  C:0168H         LINE#         54
+  C:016BH         LINE#         55
+  C:016DH         LINE#         56
+  -------         ENDPROC       LED_BLUE
+  -------         PROC          MOTOR_INIT
+  C:0121H         LINE#         62
+  C:0121H         LINE#         63
+  C:0127H         LINE#         64
+  C:012DH         LINE#         65
+  C:0135H         LINE#         68
+  -------         ENDPROC       MOTOR_INIT
+  -------         PROC          MOTOR_STOP
+  C:016EH         LINE#         71
+  C:016EH         LINE#         73
+  C:0176H         LINE#         74
+  -------         ENDPROC       MOTOR_STOP
+  -------         PROC          MOTOR_VOL_UP
+  C:0144H         LINE#         76
+  C:0144H         LINE#         77
+  C:0147H         LINE#         78
+  C:014FH         LINE#         79
+  -------         ENDPROC       MOTOR_VOL_UP
+  -------         PROC          MOTOR_VOL_DOWN
+  C:0150H         LINE#         81
+  C:0150H         LINE#         82
+  C:0153H         LINE#         83
+BL51 BANKED LINKER/LOCATER V6.22.4.0                                                  12/02/2026  20:47:57  PAGE 5
+
+
+  C:015BH         LINE#         84
+  -------         ENDPROC       MOTOR_VOL_DOWN
+  -------         PROC          L?0049
+  -------         ENDPROC       L?0049
+  -------         PROC          WAIT_OR_STANDBY
+  -------         DO            
+  D:0004H         SYMBOL        wait_count
+  -------         ENDDO         
+  C:00C8H         LINE#         89
+  C:00C8H         LINE#         90
+  C:00CBH         LINE#         92
+  C:00CEH         LINE#         93
+  C:00D1H         LINE#         94
+  C:00D6H         LINE#         96
+  C:00DFH         LINE#         97
+  C:00E2H         LINE#         98
+  C:00E2H         LINE#         99
+  C:00E2H         LINE#         100
+  C:00E2H         LINE#         102
+  -------         ENDPROC       WAIT_OR_STANDBY
+  -------         PROC          MAIN
+  -------         DO            
+  D:0008H         SYMBOL        pulse_width
+  D:0082H         SYMBOL        i
+  D:0004H         SYMBOL        timeout
+  D:000AH         SYMBOL        ir_data
+  -------         ENDDO         
+  C:0003H         LINE#         104
+  C:0003H         LINE#         109
+  C:0006H         LINE#         111
+  C:0006H         LINE#         112
+  C:0009H         LINE#         113
+  C:0010H         LINE#         116
+  C:0025H         LINE#         117
+  C:002AH         LINE#         118
+  C:002EH         LINE#         119
+  C:0031H         LINE#         120
+  C:0034H         LINE#         121
+  C:0037H         LINE#         122
+  C:0047H         LINE#         123
+  C:0047H         LINE#         124
+  C:0050H         LINE#         126
+  C:0057H         LINE#         128
+  C:006CH         LINE#         129
+  C:0083H         LINE#         130
+  C:0083H         LINE#         131
+  C:008CH         LINE#         134
+  C:009AH         LINE#         135
+  C:00A2H         LINE#         136
+  C:00A5H         LINE#         137
+  C:00A5H         LINE#         138
+  C:00A5H         LINE#         139
+  C:00A8H         LINE#         140
+  C:00B6H         LINE#         141
+  C:00B9H         LINE#         142
+  C:00B9H         LINE#         143
+  C:00B9H         LINE#         144
+BL51 BANKED LINKER/LOCATER V6.22.4.0                                                  12/02/2026  20:47:57  PAGE 6
+
+
+  C:00BCH         LINE#         145
+  C:00BCH         LINE#         146
+  C:00BCH         LINE#         147
+  C:00BCH         LINE#         148
+  C:00BCH         LINE#         149
+  -------         ENDPROC       MAIN
+  -------         ENDMOD        MAIN
+
+Program Size: data=13.0 xdata=0 code=387
+LINK/LOCATE RUN COMPLETE.  0 WARNING(S),  0 ERROR(S)

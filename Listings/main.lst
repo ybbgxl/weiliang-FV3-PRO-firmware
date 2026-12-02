@@ -1,0 +1,179 @@
+C51 COMPILER V9.60.7.0   MAIN                                                              12/02/2026 20:47:57 PAGE 1   
+
+
+C51 COMPILER V9.60.7.0, COMPILATION OF MODULE MAIN
+OBJECT MODULE PLACED IN .\Objects\main.obj
+COMPILER INVOKED BY: C:\Keil_v5\C51\BIN\C51.EXE main.c OPTIMIZE(8,SPEED) BROWSE DEBUG OBJECTEXTEND PRINT(.\Listings\main
+                    -.lst) TABS(2) OBJECT(.\Objects\main.obj)
+
+line level    source
+
+   1          #include "stc8g.h"
+   2          
+   3          // --- 引脚定义 ---
+   4          sbit IR_PIN = P3^2;
+   5          sbit MOTOR_PIN1 = P5^4;
+   6          sbit MOTOR_PIN2 = P5^5;
+   7          sbit MOTOR_PIN3 = P3^3;
+   8          sbit MOTOR_PIN4 = P3^1; // TXD，烧录完千万记得拔线
+   9          sbit LED_PIN    = P3^0; // RXD，指示灯控制引脚
+  10          
+  11          // 10微秒延时
+  12          void Delay10us() {
+  13   1          unsigned char i = 78; while (--i);
+  14   1      }
+  15          
+  16          // 毫秒级延时，控制马达转动时长
+  17          void Delay_ms(unsigned int ms) {
+  18   1          unsigned int i;
+  19   1          while(ms--) {
+  20   2              for(i=0; i<2400; i++); 
+  21   2          }
+  22   1      }
+  23          
+  24          unsigned int Measure_Low_Pulse() {
+  25   1          unsigned int count = 0;
+  26   1          while (IR_PIN == 0) {
+  27   2              Delay10us();
+  28   2              count++;
+  29   2              if (count > 500) return 0; 
+  30   2          }
+  31   1          return count;
+  32   1      }
+  33          
+  34          // ==========================================
+  35          // --- 指示灯状态控制 ---
+  36          // ==========================================
+  37          
+  38          void LED_Standby() {
+  39   1          // 设为高阻态（悬空）：利用硬件漏电，让双灯同时微亮，混合出待机色
+  40   1          P3M0 &= ~0x01; 
+  41   1          P3M1 |= 0x01; 
+  42   1      }
+  43          
+  44          void LED_Red() {
+  45   1          // 推挽输出。假设 0 是红灯 (如果测出来是蓝灯，就把这里的 0 改成 1)
+  46   1          P3M0 |= 0x01; 
+  47   1          P3M1 &= ~0x01;
+  48   1          LED_PIN = 0; 
+  49   1      }
+  50          
+  51          void LED_Blue() {
+  52   1          // 推挽输出。假设 1 是蓝/绿灯 (如果测出来是红灯，就把这里的 1 改成 0)
+  53   1          P3M0 |= 0x01; 
+  54   1          P3M1 &= ~0x01;
+C51 COMPILER V9.60.7.0   MAIN                                                              12/02/2026 20:47:57 PAGE 2   
+
+  55   1          LED_PIN = 1; 
+  56   1      }
+  57          
+  58          // ==========================================
+  59          // --- 马达逻辑 ---
+  60          // ==========================================
+  61          
+  62          void Motor_Init() {
+  63   1          P5M0 |= 0x30; P5M1 &= ~0x30; 
+  64   1          P3M0 |= 0x0A; P3M1 &= ~0x0A; 
+  65   1          MOTOR_PIN1 = 0; MOTOR_PIN2 = 0; MOTOR_PIN3 = 0; MOTOR_PIN4 = 0;
+  66   1          
+  67   1          // 初始化为双色待机模式
+  68   1          LED_Standby();
+  69   1      }
+  70          
+  71          void Motor_Stop() {
+  72   1          // 注意：这里只停马达，不切灯光，防止闪烁！
+  73   1          MOTOR_PIN1 = 0; MOTOR_PIN2 = 0; MOTOR_PIN3 = 0; MOTOR_PIN4 = 0;
+  74   1      }
+  75          
+  76          void Motor_Vol_Up() {
+  77   1          LED_Red(); // 动作前先切红灯
+  78   1          MOTOR_PIN1 = 1; MOTOR_PIN2 = 0; MOTOR_PIN3 = 1; MOTOR_PIN4 = 0;
+  79   1      }
+  80          
+  81          void Motor_Vol_Down() {
+  82   1          LED_Blue(); // 动作前先切蓝灯
+  83   1          MOTOR_PIN1 = 0; MOTOR_PIN2 = 1; MOTOR_PIN3 = 0; MOTOR_PIN4 = 1;
+  84   1      }
+  85          
+  86          // ==========================================
+  87          // --- 核心防闪烁连发检测 (等待松手) ---
+  88          // ==========================================
+  89          void Wait_Or_Standby() {
+  90   1          unsigned int wait_count = 0;
+  91   1          // 等待 100 毫秒。如果 100ms 内没有新的红外信号来，就认为是“松手了”
+  92   1          while (IR_PIN == 1) {
+  93   2              Delay10us();
+  94   2              wait_count++;
+  95   2              // 10000 次 * 10us = 100ms
+  96   2              if (wait_count > 10000) { 
+  97   3                  LED_Standby(); // 确认为松手，恢复待机双色
+  98   3                  break;
+  99   3              }
+ 100   2          }
+ 101   1          // 如果 100ms 内 IR_PIN 变 0 了，说明在长按，函数直接退出，保持当前纯净颜色
+             -！
+ 102   1      }
+ 103          
+ 104          void main() {
+ 105   1          unsigned int pulse_width;
+ 106   1          unsigned int i, timeout;
+ 107   1          unsigned int ir_data;
+ 108   1      
+ 109   1          Motor_Init();
+ 110   1      
+ 111   1          while (1) {
+ 112   2              if (IR_PIN == 0) {
+ 113   3                  pulse_width = Measure_Low_Pulse();
+ 114   3                  
+ 115   3                  // 索尼 2.4ms 引导码
+C51 COMPILER V9.60.7.0   MAIN                                                              12/02/2026 20:47:57 PAGE 3   
+
+ 116   3                  if (pulse_width > 200 && pulse_width < 280) {
+ 117   4                      ir_data = 0;
+ 118   4                      for (i = 0; i < 15; i++) { 
+ 119   5                          timeout = 0;
+ 120   5                          while (IR_PIN == 1) { 
+ 121   6                              Delay10us();
+ 122   6                              if (timeout++ > 300) break;
+ 123   6                          }
+ 124   5                          if (timeout > 300) break;
+ 125   5                          
+ 126   5                          pulse_width = Measure_Low_Pulse(); 
+ 127   5                          
+ 128   5                          if (pulse_width > 80 && pulse_width < 160) {
+ 129   6                              ir_data |= (1 << i); 
+ 130   6                          }
+ 131   5                      }
+ 132   4                      
+ 133   4                      // 成功解析按键
+ 134   4                      if (i > 5) {
+ 135   5                          if (ir_data == 0x0092) {        // 音量 +
+ 136   6                              Motor_Vol_Up();
+ 137   6                              Delay_ms(150);
+ 138   6                              Motor_Stop();
+ 139   6                              Wait_Or_Standby();          // 检测是否松手
+ 140   6                          } else if (ir_data == 0x0093) { // 音量 -
+ 141   6                              Motor_Vol_Down();
+ 142   6                              Delay_ms(150);
+ 143   6                              Motor_Stop();
+ 144   6                              Wait_Or_Standby();          // 检测是否松手
+ 145   6                          }
+ 146   5                      }
+ 147   4                  }
+ 148   3              }
+ 149   2          }
+ 150   1      }
+
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =    372    ----
+   CONSTANT SIZE    =   ----    ----
+   XDATA SIZE       =   ----    ----
+   PDATA SIZE       =   ----    ----
+   DATA SIZE        =   ----       4
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =   ----    ----
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)
